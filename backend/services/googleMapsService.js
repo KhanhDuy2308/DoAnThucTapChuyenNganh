@@ -58,18 +58,6 @@ const searchFoodPlace = async (query) => {
       keyword.split(' ').some(word => word.length > 2 && p.name.toLowerCase().includes(word))
     );
 
-    if (!found) {
-      // Nếu không tìm thấy chính xác, trả về mặc định quán đầu tiên hoặc tạo nhanh một kết quả khớp từ khóa để demo không bị trống
-      return {
-        placeId: `dynamic_${Date.now()}`,
-        name: query,
-        address: "Khu vực Hồ Chí Minh, Việt Nam",
-        rating: 4.5,
-        userRatingCount: 120,
-        googleMapsUri: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
-        googleReviews: []
-      };
-    }
 
     return found;
   } catch (error) {
