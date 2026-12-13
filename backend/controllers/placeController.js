@@ -63,7 +63,7 @@ const addReview = async (req, res) => {
       userName: finalAuthor,
       rating: Number(rating),
       comment,
-      userId: userId || 'anonymous' // <--- Phải lưu userId vào đây thì DB mới ghi nhận
+      userId: userId || 'anonymous' // Phải lưu userId vào đây thì DB mới ghi nhận
     });
 
     return res.status(201).json({
@@ -78,13 +78,6 @@ const addReview = async (req, res) => {
 };
 
 module.exports = { searchPlace, addReview };
-
-
-
-
-
-
-
 
 // 3. API: PUT /api/places/review/:id (Sửa bình luận)
 const updateReview = async (req, res) => {

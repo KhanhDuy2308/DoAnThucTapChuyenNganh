@@ -51,7 +51,7 @@ const searchFoodPlace = async (query) => {
     const keyword = query.toLowerCase().trim();
     console.log(`2. Đang tìm kiếm trong cơ sở dữ liệu với từ khóa: "${keyword}"...`);
 
-    // Tìm kiếm thông minh: khớp tên quán hoặc địa chỉ
+    // Tìm kiếm khớp tên quán hoặc địa chỉ
     const found = mockDatabase.find(p => 
       p.name.toLowerCase().includes(keyword) || 
       p.address.toLowerCase().includes(keyword) ||
@@ -79,46 +79,3 @@ const searchFoodPlace = async (query) => {
 };
 
 module.exports = { searchFoodPlace };
-
-
-// const mockDatabase = [
-//   {
-//     placeId: "pho_hoa_pasteur_01",
-//     name: "Phở Hòa Pasteur",
-//     address: "260 Pasteur, Phường 8, Quận 3, Hồ Chí Minh",
-//     rating: 4.6,
-//     userRatingCount: 1250,
-//     googleMapsUri: "https://www.google.com/maps/search/?api=1&query=Phở+Hòa+Pasteur",
-//     googleReviews: [
-//       { authorAttribution: { displayName: "Minh Tuấn" }, rating: 5, text: { text: "Nước dùng rất đậm đà và ngon!" } }
-//     ]
-//   },
-//   {
-//     placeId: "com_tam_ba_ghien_02",
-//     name: "Cơm tấm Ba Ghiền",
-//     address: "84 Đặng Văn Ngữ, Phường 10, Phú Nhuận, Hồ Chí Minh",
-//     rating: 4.5,
-//     userRatingCount: 2100,
-//     googleMapsUri: "https://www.google.com/maps/search/?api=1&query=Cơm+tấm+Ba+Ghiền",
-//     googleReviews: [
-//       { authorAttribution: { displayName: "Hoàng Nam" }, rating: 5, text: { text: "Sườn to, ướp vị cực kỳ vừa miệng." } }
-//     ]
-//   }
-// ];
-
-// const searchFoodPlace = async (query) => {
-//   if (!query) return null;
-//   const keyword = query.toLowerCase().trim();
-  
-//   // Kiểm tra xem tên quán hoặc địa chỉ có chứa từ khóa user gõ không (không phân biệt hoa thường)
-//   const found = mockDatabase.find(p => 
-//     p.name.toLowerCase().includes(keyword) || 
-//     p.address.toLowerCase().includes(keyword) ||
-//     keyword.includes('cơm') && p.name.toLowerCase().includes('cơm') ||
-//     keyword.includes('phở') && p.name.toLowerCase().includes('phở')
-//   );
-
-//   return found || null;
-// };
-
-// module.exports = { searchFoodPlace };
